@@ -1,0 +1,26 @@
+@use '../mixins.scss' as *;
+@use '../media.scss' as *;
+
+.pagination {
+  &__list {
+    display: flex;
+  }
+
+  &__button {
+    @include reset-button;
+    @include flex-center;
+    @include square(24px);
+
+    color: var(--color-light);
+
+    @include hover {
+      color: var(--color-accent);
+      transform: scale(1.2);
+    }
+
+    &.is-current {
+      color: var(--color-accent);
+      transform: scale(1);
+    }
+  }
+}
